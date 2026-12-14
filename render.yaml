@@ -1,0 +1,29 @@
+# Blueprint for Render (optional — you can also create the Web Service in the dashboard).
+# https://render.com/docs/blueprint-spec
+#
+# After connecting the GitHub repo, set environment variables in the Render dashboard
+# (do not put secrets in this file).
+
+services:
+  - type: web
+    name: mentormatch-api
+    runtime: node
+    plan: free
+    rootDir: backend
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      # Set these in the Render dashboard (Secret):
+      # MONGODB_URI, JWT_ACCESS_SECRET, JWT_REFRESH_SECRET,
+      # CORS_ORIGIN, CLIENT_URL, OPENAI_API_KEY (optional)
+      - key: JWT_ACCESS_EXPIRES
+        value: 15m
+      - key: JWT_REFRESH_EXPIRES
+        value: 7d
+      - key: OPENAI_MODEL
+        value: gpt-4o-mini
