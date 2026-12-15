@@ -3,17 +3,11 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useAuthStore } from '../../store/authStore';
 import AuthShell, { FormError } from '../../components/common/AuthShell';
 
-const demoAccounts = [
-  { role: 'Student', email: 'student@demo.com' },
-  { role: 'Mentor', email: 'mentor@demo.com' },
-  { role: 'Admin', email: 'admin@demo.com' },
-];
-
 export default function LoginPage() {
   const login = useAuthStore((s) => s.login);
   const navigate = useNavigate();
-  const [email, setEmail] = useState('student@demo.com');
-  const [password, setPassword] = useState('Demo1234!');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
@@ -87,29 +81,6 @@ export default function LoginPage() {
           Create an account
         </Link>
       </p>
-
-      <div className="mt-10 border-t border-dashed border-slate-300 pt-5 dark:border-slate-700">
-        <p className="eyebrow mb-3">Try a demo account · password Demo1234!</p>
-        <div className="flex flex-wrap gap-2">
-          {demoAccounts.map((a) => (
-            <button
-              key={a.email}
-              type="button"
-              onClick={() => {
-                setEmail(a.email);
-                setPassword('Demo1234!');
-              }}
-              className={`rounded-md border px-3 py-1.5 text-sm transition-colors ${
-                email === a.email
-                  ? 'border-slate-900 bg-slate-900 text-slate-50 dark:border-slate-100 dark:bg-slate-100 dark:text-slate-950'
-                  : 'border-slate-300 text-slate-700 hover:border-slate-900 dark:border-slate-700 dark:text-slate-300 dark:hover:border-slate-300'
-              }`}
-            >
-              {a.role}
-            </button>
-          ))}
-        </div>
-      </div>
     </AuthShell>
   );
 }
