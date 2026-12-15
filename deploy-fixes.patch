@@ -1,0 +1,48 @@
+--- a/render.yaml	2026-12-15 09:50:06.000000000 +0000
++++ b/render.yaml	2026-12-15 09:58:05.966608242 +0000
+@@ -10,7 +10,7 @@
+     runtime: node
+     plan: free
+     rootDir: backend
+-    buildCommand: npm install && npm run build
++    buildCommand: npm install --include=dev && npm run build
+     startCommand: npm start
+     healthCheckPath: /api/health
+     envVars:
+--- a/backend/src/app.ts	2026-12-15 09:50:06.000000000 +0000
++++ b/backend/src/app.ts	2026-12-15 09:57:53.781837824 +0000
+@@ -10,6 +10,10 @@
+ 
+ const app = express();
+ 
++// Render (and Vercel/most hosts) sit behind a reverse proxy. Without this,
++// express-rate-limit sees every user as the proxy's IP and throws a validation error.
++app.set('trust proxy', 1);
++
+ app.use(helmet());
+ app.use(
+   cors({
+--- a/backend/src/config/index.ts	2026-12-15 09:50:06.000000000 +0000
++++ b/backend/src/config/index.ts	2026-12-15 09:57:53.783432256 +0000
+@@ -20,7 +20,9 @@
+     enabled: Boolean(process.env.OPENAI_API_KEY),
+   },
+   cors: {
+-    origin: process.env.CORS_ORIGIN?.split(',') || ['http://localhost:5173', 'http://localhost:3000'],
++    origin: process.env.CORS_ORIGIN
++      ? process.env.CORS_ORIGIN.split(',').map((o) => o.trim().replace(/\/$/, '')).filter(Boolean)
++      : ['http://localhost:5173', 'http://localhost:3000'],
+   },
+   rateLimit: {
+     windowMs: 15 * 60 * 1000,
+--- a/backend/src/models/User.ts	2026-12-15 09:50:06.000000000 +0000
++++ b/backend/src/models/User.ts	2026-12-15 09:57:53.780529138 +0000
+@@ -77,7 +77,7 @@
+   virtuals: true,
+   transform: (_doc, ret) => {
+     // password / __v must be optional for `delete` under strict TS
+-    const obj = ret as Record<string, unknown>;
++    const obj = ret as unknown as Record<string, unknown>;
+     delete obj.password;
+     delete obj.__v;
+     return obj;

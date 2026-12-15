@@ -20,7 +20,9 @@ export const config = {
     enabled: Boolean(process.env.OPENAI_API_KEY),
   },
   cors: {
-    origin: process.env.CORS_ORIGIN?.split(',') || ['http://localhost:5173', 'http://localhost:3000'],
+    origin: process.env.CORS_ORIGIN
+  ? process.env.CORS_ORIGIN.split(',').map((o) => o.trim().replace(/\/$/, '')).filter(Boolean)
+  : ['http://localhost:5173', 'http://localhost:3000'],
   },
   rateLimit: {
     windowMs: 15 * 60 * 1000,
