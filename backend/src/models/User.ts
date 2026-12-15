@@ -76,8 +76,7 @@ userSchema.methods.comparePassword = async function (candidate: string): Promise
 userSchema.set('toJSON', {
   virtuals: true,
   transform: (_doc, ret) => {
-    // password / __v must be optional for `delete` under strict TS
-    const obj = ret as Record<string, unknown>;
+    const obj = ret as unknown as Record<string, unknown>;
     delete obj.password;
     delete obj.__v;
     return obj;
