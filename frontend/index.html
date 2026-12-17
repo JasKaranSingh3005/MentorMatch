@@ -19,9 +19,10 @@
     <script>
       (function () {
         try {
-          var saved = localStorage.getItem('mm-theme');
-          var dark = saved ? saved === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
-          if (dark) document.documentElement.classList.add('dark');
+          // Light is default; only apply dark if the user previously chose it.
+          if (localStorage.getItem('mm-theme') === 'dark') {
+            document.documentElement.classList.add('dark');
+          }
         } catch (e) {}
       })();
     </script>

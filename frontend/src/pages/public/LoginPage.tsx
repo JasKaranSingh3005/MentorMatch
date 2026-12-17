@@ -30,12 +30,19 @@ export default function LoginPage() {
       title="Welcome back."
       subtitle="Pick up where you left off."
       aside={
-        <figure className="flex h-full flex-col justify-center border-l border-slate-200 pl-12 dark:border-slate-800">
-          <blockquote className="text-balance font-display text-2xl font-medium leading-snug text-slate-800 dark:text-slate-200">
-            &ldquo;Tell me what you&apos;ve tried, and I&apos;ll tell you what I&apos;d try next.&rdquo;
-          </blockquote>
-          <figcaption className="mt-4 text-sm text-slate-500">The whole idea, in one sentence.</figcaption>
-        </figure>
+        <div className="flex flex-col gap-6">
+          <img
+            src="/images/mentor-session.png"
+            alt="A mentor and a student reviewing notes together"
+            className="aspect-[4/5] w-full rounded-lg object-cover sm:aspect-[5/4] md:aspect-[4/5]"
+          />
+          <figure>
+            <blockquote className="text-balance font-display text-xl font-medium leading-snug text-slate-800 sm:text-2xl dark:text-slate-200">
+              &ldquo;Tell me what you&apos;ve tried, and I&apos;ll tell you what I&apos;d try next.&rdquo;
+            </blockquote>
+            <figcaption className="mt-3 text-sm text-slate-500">The whole idea, in one sentence.</figcaption>
+          </figure>
+        </div>
       }
     >
       <FormError message={error} />
@@ -52,6 +59,7 @@ export default function LoginPage() {
             onChange={(e) => setEmail(e.target.value)}
             required
             autoComplete="email"
+            placeholder="you@example.com"
           />
         </div>
         <div>

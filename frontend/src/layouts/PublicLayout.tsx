@@ -1,6 +1,7 @@
 import { Link, NavLink, Outlet } from 'react-router-dom';
 import clsx from 'clsx';
 import Logo from '../components/common/Logo';
+import ThemeToggle from '../components/common/ThemeToggle';
 
 export default function PublicLayout() {
   return (
@@ -24,6 +25,7 @@ export default function PublicLayout() {
             >
               How it works
             </NavLink>
+            <ThemeToggle />
             <Link to="/login" className="btn-ghost">
               Log in
             </Link>

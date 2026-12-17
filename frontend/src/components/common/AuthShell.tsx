@@ -18,7 +18,12 @@ export default function AuthShell({
         <p className="mt-2 text-slate-600 dark:text-slate-400">{subtitle}</p>
         <div className="mt-8">{children}</div>
       </div>
-      <aside className="hidden md:col-span-6 md:col-start-7 md:block">{aside}</aside>
+      <aside
+        className="animate-slide-up hidden md:col-span-6 md:col-start-7 md:block"
+        style={{ animationDelay: '120ms' }}
+      >
+        {aside}
+      </aside>
     </div>
   );
 }
