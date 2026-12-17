@@ -9,7 +9,7 @@ import routes from './routes';
 import { errorHandler, notFound } from './middleware/errorHandler';
 
 const app = express();
-
+console.log('[CORS] allowed origins:', JSON.stringify(config.cors.origin));
 app.use(helmet());
 app.use(
   cors({
