@@ -7,11 +7,11 @@ export default function PublicLayout() {
   return (
     <div className="flex min-h-screen flex-col bg-slate-50 dark:bg-slate-950">
       <header className="sticky top-0 z-40 border-b border-slate-200 bg-slate-50/90 backdrop-blur dark:border-slate-800 dark:bg-slate-950/90">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
-          <Link to="/" aria-label="MentorMatch home">
-            <Logo />
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-4 sm:px-5">
+          <Link to="/" aria-label="MentorMatch home" className="min-w-0 shrink-0">
+            <Logo compactOnXs />
           </Link>
-          <nav className="flex items-center gap-1 text-sm sm:gap-2" aria-label="Main">
+          <nav className="flex shrink-0 items-center gap-1 whitespace-nowrap text-sm sm:gap-2" aria-label="Main">
             <NavLink
               to="/features"
               className={({ isActive }) =>
@@ -26,10 +26,10 @@ export default function PublicLayout() {
               How it works
             </NavLink>
             <ThemeToggle />
-            <Link to="/login" className="btn-ghost">
+            <Link to="/login" className="btn-ghost whitespace-nowrap px-2.5 sm:px-4">
               Log in
             </Link>
-            <Link to="/register" className="btn-primary">
+            <Link to="/register" className="btn-primary whitespace-nowrap px-3 sm:px-4">
               Join free
             </Link>
           </nav>

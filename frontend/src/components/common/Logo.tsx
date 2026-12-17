@@ -10,11 +10,16 @@ export function LogoMark({ className }: { className?: string }) {
   );
 }
 
-export default function Logo({ className }: { className?: string }) {
+export default function Logo({ className, compactOnXs = false }: { className?: string; compactOnXs?: boolean }) {
   return (
     <span className={clsx('flex items-center gap-2.5', className)}>
       <LogoMark />
-      <span className="font-display text-lg font-semibold tracking-tight text-slate-950 dark:text-slate-50">
+      <span
+        className={clsx(
+          'whitespace-nowrap font-display text-base font-semibold tracking-tight text-slate-950 dark:text-slate-50 sm:text-lg',
+          compactOnXs && 'max-[380px]:sr-only'
+        )}
+      >
         MentorMatch
       </span>
     </span>
