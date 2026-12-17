@@ -37,12 +37,9 @@ export default function ThemeToggle() {
     const next = !dark;
     const btn = btnRef.current;
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const canTransition =
-      !reduceMotion &&
-      typeof document.startViewTransition === 'function' &&
-      btn != null;
+    const startVT = document.startViewTransition?.bind(document);
 
-    if (!canTransition) {
+    if (reduceMotion || !startVT || !btn) {
       setDark(next);
       applyTheme(next);
       return;
@@ -60,7 +57,7 @@ export default function ThemeToggle() {
     root.dataset.themeTransition = next ? 'to-dark' : 'to-light';
 
     try {
-      const transition = document.startViewTransition(() => {
+      const transition = startVT(() => {
         setDark(next);
         applyTheme(next);
       });
